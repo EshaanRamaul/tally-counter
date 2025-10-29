@@ -1,0 +1,15 @@
+const { createLogger, transports, format } = require('winston');
+
+const logger = createLogger({
+  level: process.env.LOG_LEVEL || 'info',
+  format: format.combine(format.timestamp(), format.errors({ stack: true }), format.json()),
+  transports: [
+    new transports.Console(),
+    new transports.File({ filename: 'logs/error.log', level: 'error' }),
+    new transports.File({ filename: 'logs/combined.log' })
+  ],
+  exceptionHandlers: [new transports.File({ filename: 'logs/exceptions.log' })],
+  rejectionHandlers: [new transports.File({ filename: 'logs/rejections.log' })]
+});
+
+module.exports = logger;
